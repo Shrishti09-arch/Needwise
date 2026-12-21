@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NeedWise — Purpose-Based Money Management System Enterprise</title>
+  <meta name="description" content="Enterprise purpose-driven budgeting platform. Active overspending prevention, locked savings vaults, and zero-based allocation." />
+
+  <!-- Google Fonts: Inter & Sora -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+
+  <!-- ======================================================== -->
+  <!-- 1. AUTHENTICATION PORTAL (Login / Register / Guest Demo) -->
+  <!-- ======================================================== -->
+  <div class="auth-wrapper" id="authPortal">
+    <div class="auth-container">
+      
+      <!-- Auth Left Hero -->
+      <div class="auth-hero">
+        <div>
+          <div class="auth-hero-header">
+            <!-- Bespoke NeedWise SVG Logo -->
+            <svg width="44" height="44" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="nwGrad1" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#10B981" />
+                  <stop offset="0.5" stop-color="#06B6D4" />
+                  <stop offset="1" stop-color="#3B82F6" />
+                </linearGradient>
+                <filter id="glow1" x="-20%" y="-20%" width="140%" height="140%">
+                  <feGaussianBlur stdDeviation="2.5" result="blur" />
+                  <feComposite in="SourceGraphic" in2="blur" operator="over" />
+                </filter>
+              </defs>
+              <polygon points="24,3 43,11 43,28 24,45 5,28 5,11" fill="url(#nwGrad1)" opacity="0.18" stroke="url(#nwGrad1)" stroke-width="2.5" stroke-linejoin="round"/>
+              <polygon points="24,9 37,16 37,27 24,39 11,27 11,16" fill="url(#nwGrad1)" opacity="0.4" stroke="#34D399" stroke-width="1.5"/>
+              <polygon points="24,14 31,23 24,32 17,23" fill="#10B981" filter="url(#glow1)"/>
+              <circle cx="24" cy="23" r="2.5" fill="#FFFFFF"/>
+            </svg>
+            <span class="auth-hero-title">NeedWise</span>
+          </div>
+
+          <p style="color: var(--text-muted); margin-top: 14px; font-size: 14px; line-height: 1.5;">
+            The enterprise personal finance platform that <strong>actively prevents overspending</strong> before it happens.
+          </p>
+
+          <div class="auth-features-list">
+            <div class="auth-feat-item">
+              <div class="auth-feat-icon">🎯</div>
+              <div>
+                <h4>Zero-Based Envelopes</h4>
+                <p>Assign every single rupee to purpose-locked wallets before spending.</p>
+              </div>
+            </div>
+            <div class="auth-feat-item">
+              <div class="auth-feat-icon">🛑</div>
+              <div>
+                <h4>Active Rejection Engine</h4>
+                <p>Transactions exceeding wallet limits are immediately blocked by the backend.</p>
+              </div>
+            </div>
+            <div class="auth-feat-item">
+              <div class="auth-feat-icon">🔒</div>
+              <div>
+                <h4>Protected Savings Vaults</h4>
+                <p>Savings are locked by default to protect against impulse buying.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="font-size: 12px; color: var(--text-sub);">
+          NeedWise Enterprise v2.0 • Secured with PBKDF2 Encryption
+        </div>
+      </div>
+
+      <!-- Auth Right Form -->
+      <div class="auth-card-body">
+        
+        <div class="auth-tabs">
+          <button class="auth-tab-btn active" id="tabLoginBtn" onclick="switchAuthTab('login')">Sign In</button>
+          <button class="auth-tab-btn" id="tabRegisterBtn" onclick="switchAuthTab('register')">Create Account</button>
+        </div>
+
+        <!-- LOGIN FORM -->
+        <form id="loginForm">
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <input type="email" id="loginEmail" class="form-input" placeholder="alex@needwise.app" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Password</label>
+            <input type="password" id="loginPassword" class="form-input" placeholder="••••••••" required />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%; padding: 12px; margin-top: 8px;">
+            Sign In to Vault
+          </button>
+        </form>
+
+        <!-- REGISTER FORM -->
+        <form id="registerForm" style="display: none;">
+          <div class="form-group">
+            <label class="form-label">Full Name</label>
+            <input type="text" id="regName" class="form-input" placeholder="e.g. Alex Morgan" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <input type="email" id="regEmail" class="form-input" placeholder="alex@needwise.app" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Password</label>
+            <input type="password" id="regPassword" class="form-input" placeholder="••••••••" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Monthly Income (₹) <span style="font-weight:400; color:var(--text-muted);">(Optional)</span></label>
+            <input type="number" id="regIncome" class="form-input" placeholder="e.g. 50000" min="0" step="any" />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%; padding: 12px; margin-top: 8px;">
+            Create My Account
+          </button>
+        </form>
+
+        <!-- Guest / Quick Demo Button -->
+        <div style="margin-top: 24px; text-align: center; border-top: 1px solid var(--card-border); padding-top: 20px;">
+          <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 12px;">Looking for immediate access?</p>
+          <button class="btn btn-demo" style="width: 100%;" onclick="guestLogin()">
+            ⚡ Instant Demo Login (Pre-Loaded Profile)
+          </button>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- 2. MAIN APPLICATION SHELL (When Logged In)               -->
+  <!-- ======================================================== -->
+  <div class="app-layout" id="appLayout" style="display: none;">
+
+    <!-- SIDEBAR RAIL NAVIGATION -->
+    <aside class="sidebar">
+      <div>
+        <!-- Brand Logo & Title -->
+        <div class="sidebar-brand">
+          <svg width="36" height="36" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="nwGrad2" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#10B981" />
+                <stop offset="0.5" stop-color="#06B6D4" />
+                <stop offset="1" stop-color="#3B82F6" />
+              </linearGradient>
+            </defs>
+            <polygon points="24,3 43,11 43,28 24,45 5,28 5,11" fill="url(#nwGrad2)" opacity="0.2" stroke="url(#nwGrad2)" stroke-width="2.5" stroke-linejoin="round"/>
+            <polygon points="24,9 37,16 37,27 24,39 11,27 11,16" fill="url(#nwGrad2)" opacity="0.5" stroke="#34D399" stroke-width="1.5"/>
+            <polygon points="24,14 31,23 24,32 17,23" fill="#10B981"/>
+            <circle cx="24" cy="23" r="2.5" fill="#FFFFFF"/>
+          </svg>
+          <div>
+            <div style="font-family: var(--font-heading); font-size: 18px; font-weight: 800; color: var(--text-main); letter-spacing: -0.3px;">NeedWise</div>
+            <div style="font-size: 11px; color: var(--emerald-400); font-weight: 600;">ENTERPRISE</div>
+          </div>
+        </div>
+
+        <!-- Navigation Links -->
+        <nav class="sidebar-nav">
+          <div class="nav-link active" id="nav-dashboard" onclick="navigateTo('dashboard')">
+            <span class="nav-icon">📊</span>
+            <span>Dashboard</span>
+          </div>
+          <div class="nav-link" id="nav-wallets" onclick="navigateTo('wallets')">
+            <span class="nav-icon">💼</span>
+            <span>Purpose Wallets</span>
+          </div>
+          <div class="nav-link" id="nav-spend" onclick="navigateTo('spend')">
+            <span class="nav-icon">⚡</span>
+            <span>Spend Terminal</span>
+          </div>
+          <div class="nav-link" id="nav-ledger" onclick="navigateTo('ledger')">
+            <span class="nav-icon">📑</span>
+            <span>Ledger & History</span>
+          </div>
+          <div class="nav-link" id="nav-analytics" onclick="navigateTo('analytics')">
+            <span class="nav-icon">📈</span>
+            <span>Analytics & Reports</span>
+          </div>
+          <div class="nav-link" id="nav-vaults" onclick="navigateTo('vaults')">
+            <span class="nav-icon">🔒</span>
+            <span>Savings Vaults</span>
+          </div>
+          <div class="nav-link" id="nav-profile" onclick="navigateTo('profile')">
+            <span class="nav-icon">👤</span>
+            <span>Profile & Settings</span>
+          </div>
+        </nav>
+      </div>
+
+      <!-- User Profile & Sign Out Footer -->
+      <div class="sidebar-footer">
+        <div class="user-profile-badge" onclick="navigateTo('profile')" title="View Account Profile">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <div class="user-avatar" id="navUserAvatar">A</div>
+            <div>
+              <div id="navUserName" style="font-size: 13px; font-weight: 700; color: var(--text-main);">Alex Morgan</div>
+              <div id="navUserEmail" style="font-size: 11px; color: var(--text-muted); max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">alex@needwise.app</div>
+            </div>
+          </div>
+          <button class="btn-icon btn-sm" onclick="event.stopPropagation(); logout();" title="Sign Out">🚪</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN WRAPPER (Top Navbar + Page View Container) -->
+    <div class="main-wrapper">
+
+      <!-- TOP STICKY NAVBAR -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <span class="breadcrumb-title" id="breadcrumbTitle">Executive Dashboard</span>
+          <div class="security-badge">
+            <div class="security-dot"></div>
+            <span>256-Bit Vault Protection</span>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button class="btn-topbar" onclick="loadDemoProfile()" title="Seed realistic demo profile">
+            ⚡ Demo Profile
+          </button>
+          <button class="btn-topbar" onclick="openRolloverModal()" title="Sweep unspent surplus to savings">
+            🔄 Rollover Month
+          </button>
+          <button class="btn-topbar" onclick="openIncomeModal()">
+            💰 Set Income
+          </button>
+          <button class="btn btn-primary btn-sm" onclick="openNewWalletModal()">
+            ➕ New Wallet
+          </button>
+          
+          <!-- Alert Bell -->
+          <div style="position: relative; margin: 0 4px; cursor: pointer;" onclick="navigateTo('dashboard')" title="Active Alerts">
+            <span style="font-size: 18px;">🔔</span>
+            <span id="alertCountBadge" style="display:none; position: absolute; top: -6px; right: -8px; background: var(--rose-500); color: #fff; font-size: 10px; font-weight: 800; border-radius: 50%; padding: 2px 6px;">0</span>
+          </div>
+
+          <!-- User Profile Chip & Dropdown -->
+          <div class="topbar-user-chip" id="topbarUserChip" onclick="toggleUserDropdown(event)">
+            <div class="user-chip-avatar" id="topbarUserAvatar">A</div>
+            <span class="user-chip-name" id="topbarUserName">Alex Morgan</span>
+            <span style="font-size: 10px; color: var(--text-muted); margin-left: 2px;">▼</span>
+
+            <!-- Dropdown Menu -->
+            <div class="user-dropdown-menu" id="userDropdownMenu">
+              <div class="dropdown-header">
+                <div class="dropdown-name" id="dropdownUserName">Alex Morgan</div>
+                <div class="dropdown-email" id="dropdownUserEmail">alex@needwise.app</div>
+              </div>
+              <div class="dropdown-item" onclick="navigateTo('profile')">
+                <span>👤</span> <span>Profile & Settings</span>
+              </div>
+              <div class="dropdown-item" onclick="openIncomeModal()">
+                <span>💰</span> <span>Update Monthly Income</span>
+              </div>
+              <div class="dropdown-item" onclick="openRolloverModal()">
+                <span>🔄</span> <span>Month-End Rollover</span>
+              </div>
+              <div class="dropdown-item" onclick="loadDemoProfile()">
+                <span>⚡</span> <span>Load Demo Profile</span>
+              </div>
+              <div style="height: 1px; background: var(--card-border); margin: 6px 0;"></div>
+              <div class="dropdown-item danger" onclick="logout()">
+                <span>🚪</span> <span>Sign Out</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- PAGE CONTENT AREA -->
+      <main class="page-container">
+
+        <!-- ======================================================== -->
+        <!-- VIEW 1: EXECUTIVE DASHBOARD                             -->
+        <!-- ======================================================== -->
+        <section class="app-view active" id="view-dashboard">
+          
+          <!-- Master KPI Strip (Balanced 5-Column Grid) -->
+          <div class="kpi-grid-5">
+            <div class="kpi-card kpi-income">
+              <div class="kpi-header">
+                <span class="kpi-label">Monthly Income</span>
+                <div class="kpi-icon-pill">💵</div>
+              </div>
+              <div class="kpi-value" id="kpiIncome">₹0.00</div>
+              <div class="kpi-subtext">Active Monthly Budget</div>
+            </div>
+
+            <div class="kpi-card kpi-spent">
+              <div class="kpi-header">
+                <span class="kpi-label">Total Spent</span>
+                <div class="kpi-icon-pill">📉</div>
+              </div>
+              <div class="kpi-value" id="kpiSpent">₹0.00</div>
+              <div class="kpi-subtext">Deducted from Wallets</div>
+            </div>
+
+            <div class="kpi-card kpi-remaining">
+              <div class="kpi-header">
+                <span class="kpi-label">Safe-to-Spend</span>
+                <div class="kpi-icon-pill">🛡️</div>
+              </div>
+              <div class="kpi-value" id="kpiRemaining" style="color: var(--emerald-400);">₹0.00</div>
+              <div class="kpi-subtext">Safe Discretionary Balance</div>
+            </div>
+
+            <div class="kpi-card kpi-savings">
+              <div class="kpi-header">
+                <span class="kpi-label">Protected Savings</span>
+                <div class="kpi-icon-pill">🔒</div>
+              </div>
+              <div class="kpi-value" id="kpiSavings" style="color: #FDE047;">₹0.00</div>
+              <div class="kpi-subtext">Locked in Emergency Vault</div>
+            </div>
+
+            <div class="kpi-card kpi-score">
+              <div class="kpi-header">
+                <span class="kpi-label">Health Score</span>
+                <div class="kpi-icon-pill">⚡</div>
+              </div>
+              <div class="kpi-value" id="kpiHealthScore" style="color: var(--cyan-400);">--/100</div>
+              <div class="kpi-subtext">Behavioral Discipline Rating</div>
+            </div>
+          </div>
+
+          <!-- Active Alerts -->
+          <div id="dashboardAlerts" style="margin-bottom: 24px; display: flex; flex-direction: column; gap: 10px;"></div>
+
+          <!-- Dashboard Wallets Preview Grid -->
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 18px;">
+            <h3 style="font-family: var(--font-heading); font-size: 18px; font-weight: 700;">Purpose Wallets Snapshot</h3>
+            <button class="btn btn-sm btn-secondary" onclick="navigateTo('wallets')">View All Wallets →</button>
+          </div>
+          <div class="wallets-grid" id="dashWalletsGrid"></div>
+
+          <!-- Charts Summary Row -->
+          <div style="display: grid; grid-template-columns: 1fr 1.3fr; gap: 24px; margin-top: 10px;">
+            <div class="kpi-card" style="height: 280px; align-items: center; justify-content: center;">
+              <span class="kpi-label" style="align-self: flex-start;">Budget Allocation by Purpose</span>
+              <canvas id="allocationChart"></canvas>
+            </div>
+            <div class="kpi-card" style="height: 280px; align-items: center; justify-content: center;">
+              <span class="kpi-label" style="align-self: flex-start;">Spent vs Remaining</span>
+              <canvas id="comparisonChart"></canvas>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- ======================================================== -->
+        <!-- VIEW 2: PURPOSE WALLETS HUB                             -->
+        <!-- ======================================================== -->
+        <section class="app-view" id="view-wallets">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+            <div>
+              <h2 style="font-family: var(--font-heading); font-size: 22px; font-weight: 800;">Purpose-Based Wallets</h2>
+              <p style="font-size: 13px; color: var(--text-muted);">Allocate funds by obligation. Overspending from any wallet is blocked automatically.</p>
+            </div>
+            <div style="display: flex; gap: 12px; align-items: center;">
+              <span class="security-badge" id="hubWalletCount">0 Wallets</span>
+              <button class="btn btn-primary" onclick="openNewWalletModal()">+ Create Purpose Wallet</button>
+            </div>
+          </div>
+
+          <div class="wallets-grid" id="hubWalletsGrid"></div>
+        </section>
+
+        <!-- ======================================================== -->
+        <!-- VIEW 3: DEDICATED SPEND TERMINAL                        -->
+        <!-- ======================================================== -->
+        <section class="app-view" id="view-spend">
+          <div style="max-width: 640px; margin: 0 auto;">
+            
+            <div style="text-align: center; margin-bottom: 24px;">
+              <h2 style="font-family: var(--font-heading); font-size: 24px; font-weight: 800;">⚡ Spend Terminal</h2>
+              <p style="font-size: 13.5px; color: var(--text-muted); margin-top: 4px;">
+                Strict category-locked spending. The system verifies wallet solvency before authorizing deduction.
+              </p>
+            </div>
+
+            <!-- Denial Warning Banner -->
+            <div class="denial-notification-box" id="terminalDenialBox">
+              <span style="font-size: 24px;">🚨</span>
+              <div>
+                <strong style="color: #fff;">Transaction Blocked!</strong>
+                <div id="terminalDenialText" style="margin-top: 2px;">Insufficient funds in selected wallet.</div>
+              </div>
+            </div>
+
+            <!-- Terminal Card -->
+            <div class="kpi-card" id="spendTerminalCard" style="padding: 32px;">
+              <form id="terminalSpendForm">
+                <div class="form-group">
+                  <label class="form-label">Select Purpose Wallet</label>
+                  <select id="terminalWalletSelect" class="form-select" required>
+                    <option value="" disabled selected>Select a purpose wallet...</option>
+                  </select>
+                  <div id="terminalBalancePreview" style="font-size: 12.5px; color: var(--emerald-400); font-weight: 600; margin-top: 6px;"></div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">Amount (₹)</label>
+                  <input type="number" id="terminalAmount" class="form-input" placeholder="0.00" min="0.01" step="any" required />
+                  
+                  <div class="quick-amount-pills">
+                    <span class="amount-pill" onclick="setTerminalAmount(100)">+₹100</span>
+                    <span class="amount-pill" onclick="setTerminalAmount(250)">+₹250</span>
+                    <span class="amount-pill" onclick="setTerminalAmount(500)">+₹500</span>
+                    <span class="amount-pill" onclick="setTerminalAmount(1000)">+₹1,000</span>
+                    <span class="amount-pill" onclick="setTerminalAmount(2000)">+₹2,000</span>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">Description / Purpose</label>
+                  <input type="text" id="terminalDesc" class="form-input" placeholder="e.g. Supermarket grocery haul" required />
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">Merchant / Store (Optional)</label>
+                  <input type="text" id="terminalMerchant" class="form-input" placeholder="e.g. Blinkit, Starbucks, Amazon" />
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">Payment Mode</label>
+                  <select id="terminalPaymentMode" class="form-select">
+                    <option value="UPI" selected>UPI (GPay / PhonePe / Paytm)</option>
+                    <option value="Card">Debit / Credit Card</option>
+                    <option value="Cash">Cash</option>
+                    <option value="NetBanking">Net Banking</option>
+                  </select>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%; padding: 14px; font-size: 15px; margin-top: 10px;">
+                  Authorize & Deduct
+                </button>
+              </form>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- ======================================================== -->
+        <!-- VIEW 4: TRANSACTIONS & LEDGER                           -->
+        <!-- ======================================================== -->
+        <section class="app-view" id="view-ledger">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <div>
+              <h2 style="font-family: var(--font-heading); font-size: 22px; font-weight: 800;">Transaction Ledger</h2>
+              <p style="font-size: 13px; color: var(--text-muted);">Real-time audit log of all purpose deductions with refund capability.</p>
+            </div>
+            <button class="btn btn-secondary" onclick="exportCSV()">
+              📥 Export CSV Report
+            </button>
+          </div>
+
+          <div class="table-card">
+            <table class="ledger-table">
+              <thead>
+                <tr>
+                  <th>Timestamp</th>
+                  <th>Category Wallet</th>
+                  <th>Description</th>
+                  <th>Merchant</th>
+                  <th>Payment Mode</th>
+                  <th>Amount</th>
+                  <th style="text-align: right;">Action</th>
+                </tr>
+              </thead>
+              <tbody id="ledgerTableBody">
+                <!-- Dynamically Populated -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ======================================================== -->
+        <!-- VIEW 5: ANALYTICS & REPORTS                             -->
+        <!-- ======================================================== -->
+        <section class="app-view" id="view-analytics">
+          <div style="margin-bottom: 24px;">
+            <h2 style="font-family: var(--font-heading); font-size: 22px; font-weight: 800;">Financial Intelligence & Analytics</h2>
+            <p style="font-size: 13px; color: var(--text-muted);">Deep breakdown of budget allocation and purpose adherence.</p>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 24px;">
+            <div class="kpi-card" style="height: 320px; align-items: center; justify-content: center;">
+              <span class="kpi-label" style="align-self: flex-start;">Complete Purpose Portfolio</span>
+              <canvas id="analyticsFullPieChart"></canvas>
+            </div>
+            <div class="kpi-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+              <div>
+                <span class="kpi-label">Behavioral Discipline Rating</span>
+                <h3 id="disciplineScoreText" style="font-size: 24px; font-weight: 800; color: var(--emerald-400); margin: 8px 0;">Discipline: 85/100</h3>
+                <p style="font-size: 13.5px; color: var(--text-muted); line-height: 1.6;">
+                  Your score is calculated using your <strong>Savings Rate</strong>, <strong>Burn Rate</strong>, and <strong>Zero-Overspending Consistency</strong>. 
+                  Maintaining locked savings and zero depleted wallets boosts your financial health.
+                </p>
+              </div>
+              <div style="background: rgba(16, 185, 129, 0.08); border: 1px dashed rgba(16, 185, 129, 0.3); border-radius: var(--radius-md); padding: 14px;">
+                <span style="font-size: 12.5px; color: var(--emerald-400); font-weight: 600;">💡 Pro Tip:</span>
+                <span style="font-size: 12.5px; color: var(--text-muted);"> Always allocate savings first on salary day, before dividing discretionary envelopes.</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ======================================================== -->
+        <!-- VIEW 6: PROTECTED SAVINGS & VAULTS                      -->
+        <!-- ======================================================== -->
+        <section class="app-view" id="view-vaults">
+          <div style="margin-bottom: 24px;">
+            <h2 style="font-family: var(--font-heading); font-size: 22px; font-weight: 800;">Protected Savings & Emergency Vaults</h2>
+            <p style="font-size: 13px; color: var(--text-muted);">Vaults locked with behavioral friction to defend against impulsive spending.</p>
+          </div>
+
+          <div class="kpi-grid" style="margin-bottom: 24px;">
+            <div class="kpi-card kpi-savings">
+              <span class="kpi-label">Total Protected Reserves</span>
+              <div class="kpi-value" id="vaultTotalSavings" style="color: #FDE047;">₹0.00</div>
+              <div class="kpi-subtext">Safeguarded in locked vaults</div>
+            </div>
+            <div class="kpi-card kpi-score">
+              <span class="kpi-label">Savings Rate</span>
+              <div class="kpi-value" id="vaultSavingsRate" style="color: var(--cyan-400);">0.0%</div>
+              <div class="kpi-subtext">% of Total Income Saved</div>
+            </div>
+          </div>
+
+          <div class="kpi-card" style="padding: 24px; margin-bottom: 24px;">
+            <div class="section-header">
+              <h3 class="section-title">Active Locked Vaults</h3>
+            </div>
+            <div id="vaultsList"></div>
+          </div>
+
+          <!-- Month-End Rollover Callout -->
+          <div class="kpi-card" style="background: linear-gradient(135deg, rgba(79, 70, 229, 0.15), rgba(16, 185, 129, 0.15)); border: 1px solid rgba(79, 70, 229, 0.3); padding: 24px;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <div>
+                <h3 style="font-size: 16px; font-weight: 700; color: #FFFFFF;">🔄 Month-End Surplus Rollover</h3>
+                <p style="font-size: 13px; color: var(--text-muted); margin-top: 4px;">
+                  Sweep all remaining unspent balances into your locked savings vault and reset active wallets for the new month.
+                </p>
+              </div>
+              <button class="btn btn-demo" onclick="openRolloverModal()">Execute Month-End Sweep</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ======================================================== -->
+        <!-- VIEW 7: PROFILE & ACCOUNT SETTINGS                      -->
+        <!-- ======================================================== -->
+        <section class="app-view" id="view-profile">
+          <div style="margin-bottom: 24px;">
+            <h2 style="font-family: var(--font-heading); font-size: 22px; font-weight: 800;">My Profile & Account Settings</h2>
+            <p style="font-size: 13px; color: var(--text-muted);">Manage your personal information, security credentials, and monthly budget.</p>
+          </div>
+
+          <div class="profile-grid">
+            <!-- Left Card: User Badge & Summary -->
+            <div class="profile-card" style="display:flex; flex-direction:column; align-items:center; text-align:center;">
+              <div class="profile-avatar-large" id="profileBigAvatar">A</div>
+              <h3 id="profileNameDisplay" style="font-size: 20px; font-weight: 800; color: #FFFFFF;">Alex Morgan</h3>
+              <p id="profileEmailDisplay" style="font-size: 13px; color: var(--text-muted); margin-bottom: 16px;">alex@needwise.app</p>
+              
+              <span class="security-badge" style="margin-bottom: 24px;">
+                <div class="security-dot"></div>
+                <span>Verified Account • Tier 1 Vault</span>
+              </span>
+
+              <div style="width: 100%; border-top: 1px solid var(--card-border); padding-top: 20px; display:flex; flex-direction:column; gap: 12px; text-align: left;">
+                <div style="display:flex; justify-content:space-between; font-size: 13px;">
+                  <span style="color: var(--text-muted);">Active Wallets</span>
+                  <strong id="profileWalletsCount" style="color: #FFFFFF;">5 Purpose Wallets</strong>
+                </div>
+                <div style="display:flex; justify-content:space-between; font-size: 13px;">
+                  <span style="color: var(--text-muted);">Monthly Cap</span>
+                  <strong id="profileIncomeDisplay" style="color: var(--emerald-400);">₹45,000.00</strong>
+                </div>
+                <div style="display:flex; justify-content:space-between; font-size: 13px;">
+                  <span style="color: var(--text-muted);">Data Encryption</span>
+                  <strong style="color: var(--cyan-400);">PBKDF2-SHA256</strong>
+                </div>
+              </div>
+
+              <!-- Dedicated Sign Out Button -->
+              <button class="btn btn-danger" style="width: 100%; margin-top: 28px;" onclick="logout()">
+                🚪 Sign Out of Account
+              </button>
+            </div>
+
+            <!-- Right Card: Edit Forms -->
+            <div class="profile-card">
+              <h3 style="font-size: 17px; font-weight: 700; color: #FFFFFF; margin-bottom: 20px;">Personal Details & Budget</h3>
+              
+              <form id="editProfileForm">
+                <div class="form-group">
+                  <label class="form-label">Full Name</label>
+                  <input type="text" id="editProfileName" class="form-input" placeholder="Your Name" required />
+                </div>
+                
+                <div class="form-group">
+                  <label class="form-label">Email Address</label>
+                  <input type="email" id="editProfileEmail" class="form-input" placeholder="email@address.com" required />
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">Monthly Income Cap (₹)</label>
+                  <input type="number" id="editProfileIncome" class="form-input" placeholder="Monthly Income" min="1" step="any" required />
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">New Password <span style="font-weight:400; color:var(--text-muted);">(Leave blank to keep current)</span></label>
+                  <input type="password" id="editProfilePassword" class="form-input" placeholder="••••••••" minlength="4" />
+                </div>
+
+                <div style="display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px;">
+                  <button type="submit" class="btn btn-primary">
+                    💾 Save Profile Changes
+                  </button>
+                </div>
+              </form>
+
+              <!-- Danger Zone Reset -->
+              <div style="margin-top: 36px; border-top: 1px solid var(--card-border); padding-top: 24px;">
+                <h4 style="font-size: 14px; font-weight: 700; color: var(--rose-400); margin-bottom: 6px;">Danger Zone</h4>
+                <p style="font-size: 12.5px; color: var(--text-muted); margin-bottom: 14px;">
+                  Reset all wallets and expenses back to zero if you want to start a fresh financial journey.
+                </p>
+                <button class="btn btn-secondary btn-sm" onclick="resetAllData()" style="color: var(--rose-400); border-color: rgba(239, 68, 68, 0.3);">
+                  ⚠️ Reset All Financial Data
+                </button>
+              </div>
+
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+    </div>
+
+  </div>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- 1. SET INCOME MODAL -->
+  <div class="modal-overlay" id="incomeModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title">💵 Set Monthly Income</h3>
+        <button class="modal-close" onclick="closeModal('incomeModal')">&times;</button>
+      </div>
+      <form id="incomeForm">
+        <div class="form-group">
+          <label class="form-label">Total Monthly Income (₹)</label>
+          <input type="number" id="incomeAmountInput" class="form-input" placeholder="e.g. 50000" min="1" step="any" required />
+          <p style="font-size: 12px; color: var(--text-muted); margin-top: 6px;">
+            Serves as your primary budget cap. All purpose wallets are allocated from this pool.
+          </p>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('incomeModal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Income</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 2. CREATE WALLET MODAL -->
+  <div class="modal-overlay" id="walletModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title">💼 Create Purpose Wallet</h3>
+        <button class="modal-close" onclick="closeModal('walletModal')">&times;</button>
+      </div>
+      <form id="walletForm">
+        <div class="form-group">
+          <label class="form-label">Wallet Name</label>
+          <input type="text" id="walletNameInput" class="form-input" placeholder="e.g. Groceries, Gym, Rent" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Allocated Budget (₹)</label>
+          <input type="number" id="walletAmountInput" class="form-input" placeholder="e.g. 6000" min="0" step="any" required />
+          <div id="walletModalUnallocHint" style="font-size: 12px; color: var(--emerald-400); margin-top: 6px;"></div>
+        </div>
+
+        <!-- Icon Picker -->
+        <div class="form-group">
+          <label class="form-label">Category Icon</label>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button type="button" class="btn btn-icon icon-picker-btn" style="border: 1px solid var(--emerald-500); font-size: 18px;" onclick="selectWalletIcon('wallet', this)">💼</button>
+            <button type="button" class="btn btn-icon icon-picker-btn" style="border: 1px solid var(--card-border); font-size: 18px;" onclick="selectWalletIcon('cart', this)">🛒</button>
+            <button type="button" class="btn btn-icon icon-picker-btn" style="border: 1px solid var(--card-border); font-size: 18px;" onclick="selectWalletIcon('shopping-bag', this)">🛍️</button>
+            <button type="button" class="btn btn-icon icon-picker-btn" style="border: 1px solid var(--card-border); font-size: 18px;" onclick="selectWalletIcon('home', this)">🏠</button>
+            <button type="button" class="btn btn-icon icon-picker-btn" style="border: 1px solid var(--card-border); font-size: 18px;" onclick="selectWalletIcon('film', this)">🎬</button>
+            <button type="button" class="btn btn-icon icon-picker-btn" style="border: 1px solid var(--card-border); font-size: 18px;" onclick="selectWalletIcon('coffee', this)">☕</button>
+            <button type="button" class="btn btn-icon icon-picker-btn" style="border: 1px solid var(--card-border); font-size: 18px;" onclick="selectWalletIcon('piggy-bank', this)">💰</button>
+            <button type="button" class="btn btn-icon icon-picker-btn" style="border: 1px solid var(--card-border); font-size: 18px;" onclick="selectWalletIcon('heart-pulse', this)">🏥</button>
+          </div>
+        </div>
+
+        <!-- Color Picker -->
+        <div class="form-group">
+          <label class="form-label">Accent Color</label>
+          <div style="display: flex; gap: 10px; align-items: center;">
+            <div class="color-picker-btn" style="width:28px; height:28px; border-radius:50%; background:#10B981; cursor:pointer; outline: 2px solid #FFFFFF;" onclick="selectWalletColor('#10B981', this)"></div>
+            <div class="color-picker-btn" style="width:28px; height:28px; border-radius:50%; background:#3B82F6; cursor:pointer;" onclick="selectWalletColor('#3B82F6', this)"></div>
+            <div class="color-picker-btn" style="width:28px; height:28px; border-radius:50%; background:#8B5CF6; cursor:pointer;" onclick="selectWalletColor('#8B5CF6', this)"></div>
+            <div class="color-picker-btn" style="width:28px; height:28px; border-radius:50%; background:#F97316; cursor:pointer;" onclick="selectWalletColor('#F97316', this)"></div>
+            <div class="color-picker-btn" style="width:28px; height:28px; border-radius:50%; background:#FACC15; cursor:pointer;" onclick="selectWalletColor('#FACC15', this)"></div>
+            <div class="color-picker-btn" style="width:28px; height:28px; border-radius:50%; background:#EC4899; cursor:pointer;" onclick="selectWalletColor('#EC4899', this)"></div>
+          </div>
+        </div>
+
+        <!-- Lock Toggle -->
+        <div class="form-group" style="display: flex; align-items: center; gap: 10px; margin-top: 14px;">
+          <input type="checkbox" id="walletLockCheck" style="width: 18px; height: 18px; accent-color: var(--emerald-500);" />
+          <label for="walletLockCheck" style="font-size: 13.5px; font-weight: 500; cursor: pointer;">
+            🔒 Lock this wallet (Recommended for Savings & Emergency Fund)
+          </label>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('walletModal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Create Wallet</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 3. BEHAVIORAL SAVINGS UNLOCK FRICTION MODAL -->
+  <div class="modal-overlay" id="unlockModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title" style="color: #FDE047;">🔒 Behavioral Friction Check</h3>
+        <button class="modal-close" onclick="closeModal('unlockModal')">&times;</button>
+      </div>
+      <div>
+        <div style="background: rgba(250, 204, 21, 0.1); border: 1px solid rgba(250, 204, 21, 0.3); border-radius: var(--radius-md); padding: 14px; margin-bottom: 16px;">
+          <p style="font-size: 13.5px; color: #FEF08A; line-height: 1.4;">
+            ⚠️ You are unlocking <strong id="unlockWalletName">this vault</strong>. Studies show that 70% of unlocked savings are spent on impulse non-essentials.
+          </p>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">State your specific reason for unlocking</label>
+          <input type="text" id="unlockReasonInput" class="form-input" placeholder="e.g. Unforeseen emergency hospital invoice" required />
+        </div>
+
+        <div class="form-group" style="display: flex; align-items: center; gap: 10px;">
+          <input type="checkbox" id="unlockConfirmCheck" style="width: 18px; height: 18px; accent-color: #FACC15;" />
+          <label for="unlockConfirmCheck" style="font-size: 13px; color: var(--text-muted); cursor: pointer;">
+            I confirm this is an unavoidable necessity, not an impulse purchase.
+          </label>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('unlockModal')">Keep Locked</button>
+          <button type="button" class="btn btn-danger" id="confirmUnlockBtn">Authorize Unlock</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. MONTH-END ROLLOVER MODAL -->
+  <div class="modal-overlay" id="rolloverModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title">🔄 Month-End Closure</h3>
+        <button class="modal-close" onclick="closeModal('rolloverModal')">&times;</button>
+      </div>
+      <div>
+        <p style="font-size: 14px; color: var(--text-muted); line-height: 1.5; margin-bottom: 16px;">
+          Ready to wrap up the month? NeedWise will:
+        </p>
+        <ul style="margin-left: 20px; font-size: 13px; color: var(--text-main); margin-bottom: 20px; line-height: 1.7;">
+          <li>Collect all unspent surplus from your active spending wallets.</li>
+          <li>Automatically sweep that entire leftover sum into your <strong>Protected Savings Vault 🔒</strong>.</li>
+          <li>Reset active wallets to their full initial budget allocations for the fresh month.</li>
+        </ul>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('rolloverModal')">Cancel</button>
+          <button type="button" class="btn btn-primary" id="confirmRolloverBtn">Execute Rollover</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- APPLICATION SCRIPTS -->
+  <script src="/js/charts.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
