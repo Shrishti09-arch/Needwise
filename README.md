@@ -16,6 +16,22 @@
 
 ---
 
+## 📸 Screenshots
+
+| Dashboard | Purpose Wallets |
+|---|---|
+| ![Dashboard](docs/screenshots/dashboard.png) | ![Wallets](docs/screenshots/wallets.png) |
+
+| Overspend Blocked | Savings Vaults |
+|---|---|
+| ![Blocked](docs/screenshots/spend-blocked.png) | ![Vaults](docs/screenshots/vaults.png) |
+
+| Ledger | Analytics |
+|---|---|
+| ![Ledger](docs/screenshots/ledger.png) | ![Analytics](docs/screenshots/analytics.png) |
+
+---
+
 ## 🛠️ Tech Stack
 
 | Layer | Technology |
@@ -50,6 +66,8 @@ needwise/
 │       └── charts.js             # Chart.js visualizations
 ├── tests/
 │   └── test_api.py               # Automated tests for auth and budget rules
+├── docs/
+│   └── screenshots/              # README images
 ├── run.py                        # Server launcher
 ├── start.bat                     # Windows launcher
 └── README.md
@@ -103,19 +121,6 @@ Then open **http://localhost:8000** and click **Instant Demo Login** to explore 
 - 📑 **ReDoc:** http://localhost:8000/redoc
 
 ---
-
-<!--
-## 📸 Screenshots
-Add images to docs/screenshots/ and uncomment this section.
-
-| Dashboard | Purpose Wallets |
-|---|---|
-| ![Dashboard](docs/screenshots/dashboard.png) | ![Wallets](docs/screenshots/wallets.png) |
-
-| Overspend Blocked | Savings Vaults |
-|---|---|
-| ![Blocked](docs/screenshots/spend-blocked.png) | ![Vaults](docs/screenshots/vaults.png) |
--->
 
 ## 🧪 Running the Tests
 
